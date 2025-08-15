@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova — современный лендинг</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Лёгкий и современный лендинг: герой-блок, преимущества, тарифы и форма контакта.">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#">Nova</a>
+      <nav class="menu" aria-label="Основное меню">
+        <a href="#features">Преимущества</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#contact" class="btn btn--sm">Связаться</a>
+      </nav>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <h1>Стартуй быстро. Вырасти уверенно.</h1>
+        <p>Готовый шаблон для твоего проекта: адаптивный, лёгкий, стильный. Добавляй контент — и вперёд!</p>
+        <div class="hero__actions">
+          <a href="#pricing" class="btn">Попробовать</a>
+          <a href="#features" class="btn btn--ghost">Узнать больше</a>
+        </div>
+      </div>
+      <div class="hero__card" role="img" aria-label="Превью интерфейса"></div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section__title">Почему именно Nova</h2>
+      <div class="grid grid--3">
+        <article class="feature">
+          <div class="feature__icon">⚡</div>
+          <h3>Быстро</h3>
+          <p>Чистый код и оптимизированные стили — страница загружается мгновенно.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon">📱</div>
+          <h3>Адаптивно</h3>
+          <p>От телефона до большого монитора — всегда выглядит отлично.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon">🛠️</div>
+          <h3>Гибко</h3>
+          <p>Просто меняй цвета, шрифты и блоки под задачи проекта.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section section--alt">
+    <div class="container">
+      <h2 class="section__title">Тарифы</h2>
+      <div class="grid grid--3">
+        <div class="card">
+          <h3>Старт</h3>
+          <p class="price">Бесплатно</p>
+          <ul class="list">
+            <li>1 проект</li>
+            <li>Базовые блоки</li>
+            <li>Поддержка по email</li>
+          </ul>
+          <a href="#" class="btn btn--outline">Выбрать</a>
+        </div>
+        <div class="card card--accent">
+          <div class="badge">Популярно</div>
+          <h3>Про</h3>
+          <p class="price">9.99$/мес</p>
+          <ul class="list">
+            <li>До 5 проектов</li>
+            <li>Расширенные блоки</li>
+            <li>Приоритетная поддержка</li>
+          </ul>
+          <a href="#" class="btn">Выбрать</a>
+        </div>
+        <div class="card">
+          <h3>Бизнес</h3>
+          <p class="price">29.99$/мес</p>
+          <ul class="list">
+            <li>Без ограничений</li>
+            <li>Командная работа</li>
+            <li>Персональный менеджер</li>
+          </ul>
+          <a href="#" class="btn btn--outline">Выбрать</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section__title">Связаться с нами</h2>
+      <form class="form" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами.');">
+        <div class="form__grid">
+          <label>
+            <span>Ваше имя</span>
+            <input type="text" placeholder="Иван" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" placeholder="you@example.com" required />
+          </label>
+          <label class="form__full">
+            <span>Сообщение</span>
+            <textarea rows="4" placeholder="Коротко опишите задачу"></textarea>
+          </label>
+        </div>
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <p>© <span id="year"></span> Nova. Все права защищены.</p>
+      <div class="footer__links">
+        <a href="#">Политика</a>
+        <a href="#">Условия</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Год в подвале
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Простое бургер-меню
+    const burger = document.querySelector('.burger');
+    const menu = document.querySelector('.menu');
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('menu--open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
